@@ -112,6 +112,32 @@
 
 ---
 
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=18&duration=3500&pause=800&color=22D3EE&vCenter=true&width=500&lines=%F0%9F%A4%9D+Open+Source+Contributions" alt="Open Source Contributions" />
+
+<div align="center">
+
+### 1. GirlScript Summer of Code (GSSoC '26) — `komalharshita/DevPath`
+
+<p>
+  <a href="https://github.com/komalharshita/DevPath/pull/1029" target="_blank">
+    <img src="https://img.shields.io/badge/GSSoC-2026-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="GSSoC 2026" />
+    <img src="https://img.shields.io/badge/PR-%231029%20Merged-A855F7?style=for-the-badge&logo=git&logoColor=white" alt="Merged PR #1029" />
+    <img src="https://img.shields.io/badge/Type-Refactor-22D3EE?style=for-the-badge" alt="Type Refactor" />
+  </a>
+</p>
+
+<a href="https://github.com/komalharshita/DevPath/pull/1029" target="_blank">
+  <img src="./assets/gssoc-devpath-pr1029.jpg" alt="GSSoC 2026 - komalharshita/DevPath PR #1029" width="85%" />
+</a>
+
+<p>
+  <sub><b>refactor: remove individual scoring weight constants</b> — Simplified scoring weights to use a single <code>SCORING_WEIGHTS</code> dictionary (<a href="https://github.com/komalharshita/DevPath/pull/1029">View Pull Request #1029</a>)</sub>
+</p>
+
+</div>
+
+---
+
 <!-- Premium LeetCode Section -->
 <div align="center">
 
