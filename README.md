@@ -1,5 +1,7 @@
 <div align="center">
   <img src="./assets/hero.svg" alt="Priyabrata Sahoo - Full-Stack MERN Architect" width="100%" />
+  <br/><br/>
+  <img src="https://komarev.com/ghpvc/?username=priyabratasahoo780&style=for-the-badge&color=A855F7&label=LIVE+PROFILE+VIEWS" alt="Live Profile Views" />
 </div>
 
 ---

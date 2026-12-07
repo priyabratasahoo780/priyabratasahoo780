@@ -107,9 +107,9 @@
       <rect x="194" y="0" width="98" height="32" rx="16" fill="#161B22" stroke="#22D3EE" stroke-width="1.2" />
       <text x="243" y="20" text-anchor="middle" fill="#22D3EE" font-family="'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">IN • INDIA</text>
 
-      <!-- Pill 3: Views -->
-      <rect x="304" y="0" width="154" height="32" rx="16" fill="#161B22" stroke="#34D399" stroke-width="1.2" />
-      <text x="381" y="20" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">VIEWS • 1,215+</text>
+      <!-- Pill 3: Streak -->
+      <rect x="304" y="0" width="166" height="32" rx="16" fill="#161B22" stroke="#34D399" stroke-width="1.2" />
+      <text x="387" y="20" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">STREAK • 341+ DAYS</text>
     </g>
 
     <!-- Right Orbital Cyber Core -->
