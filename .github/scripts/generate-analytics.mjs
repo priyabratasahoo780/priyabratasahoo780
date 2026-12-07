@@ -1,0 +1,494 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const USERNAME = process.env.GITHUB_USERNAME || 'priyabratasahoo780';
+const TOKEN = process.env.GITHUB_TOKEN || '';
+const OUT_DIR = process.env.OUT_DIR || 'dist';
+
+async function graphql(query, variables = {}) {
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'User-Agent': 'github-analytics-generator',
+      ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!res.ok) {
+    throw new Error(`GraphQL HTTP ${res.status}: ${await res.text()}`);
+  }
+  const json = await res.json();
+  if (json.errors) {
+    throw new Error(`GraphQL errors: ${JSON.stringify(json.errors)}`);
+  }
+  return json.data;
+}
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatNumber(n) {
+  return Number(n).toLocaleString('en-US');
+}
+
+function formatShortDate(isoDate) {
+  if (!isoDate) return '';
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+function formatFullDate(isoDate) {
+  if (!isoDate) return '';
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  return d.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function computeRank({ commits, prs, issues, stars, repos }) {
+  const score = commits * 0.6 + prs * 3 + issues * 1.5 + stars * 4 + repos * 1.5;
+  if (score >= 1500) return { grade: 'S+', pct: 95 };
+  if (score >= 900) return { grade: 'S', pct: 88 };
+  if (score >= 500) return { grade: 'A+', pct: 80 };
+  if (score >= 250) return { grade: 'A', pct: 70 };
+  if (score >= 100) return { grade: 'B+', pct: 58 };
+  return { grade: 'B', pct: 45 };
+}
+
+function computeStreaks(days) {
+  // days sorted ascending by date
+  const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
+  const today = new Date().toISOString().slice(0, 10);
+
+  let totalContributions = 0;
+  let firstActiveDate = null;
+
+  let longestStreak = 0;
+  let longestStart = null;
+  let longestEnd = null;
+
+  let runLen = 0;
+  let runStart = null;
+
+  for (const day of sorted) {
+    if (day.date > today) continue;
+    totalContributions += day.contributionCount;
+    if (day.contributionCount > 0) {
+      if (!firstActiveDate) firstActiveDate = day.date;
+      if (runLen === 0) runStart = day.date;
+      runLen++;
+      if (runLen >= longestStreak) {
+        longestStreak = runLen;
+        longestStart = runStart;
+        longestEnd = day.date;
+      }
+    } else {
+      runLen = 0;
+      runStart = null;
+    }
+  }
+
+  // Current streak: walk backwards from today (allowing today to be 0 if yesterday > 0)
+  const activeDays = sorted.filter((d) => d.date <= today);
+  let currentStreak = 0;
+  let currentStart = null;
+  let currentEnd = null;
+
+  let idx = activeDays.length - 1;
+  if (idx >= 0 && activeDays[idx].contributionCount === 0) {
+    idx--;
+  }
+  while (idx >= 0 && activeDays[idx].contributionCount > 0) {
+    if (!currentEnd) currentEnd = activeDays[idx].date;
+    currentStart = activeDays[idx].date;
+    currentStreak++;
+    idx--;
+  }
+
+  return {
+    totalContributions,
+    firstActiveDate: firstActiveDate || (sorted[0]?.date ?? today),
+    currentStreak,
+    currentStart,
+    currentEnd,
+    longestStreak,
+    longestStart,
+    longestEnd,
+  };
+}
+
+async function fetchUserData() {
+  const baseQuery = `
+    query($login: String!) {
+      user(login: $login) {
+        name
+        createdAt
+        followers { totalCount }
+        pullRequests(states: [OPEN, CLOSED, MERGED]) { totalCount }
+        issues(states: [OPEN, CLOSED]) { totalCount }
+        repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, REPOSITORY]) { totalCount }
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: { field: STARGAZERS, direction: DESC }) {
+          totalCount
+          nodes {
+            stargazerCount
+            languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+              edges {
+                size
+                node { name color }
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const { user } = await graphql(baseQuery, { login: USERNAME });
+  const createdYear = new Date(user.createdAt).getUTCFullYear();
+  const currentYear = new Date().getUTCFullYear();
+
+  const yearQuery = `
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          restrictedContributionsCount
+          contributionCalendar {
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  let totalCommits = 0;
+  const dayMap = new Map();
+
+  for (let y = createdYear; y <= currentYear; y++) {
+    const from = `${y}-01-01T00:00:00Z`;
+    const to = `${y}-12-31T23:59:59Z`;
+    const data = await graphql(yearQuery, { login: USERNAME, from, to });
+    const cc = data.user.contributionsCollection;
+    totalCommits += (cc.totalCommitContributions || 0) + (cc.restrictedContributionsCount || 0);
+    for (const week of cc.contributionCalendar.weeks) {
+      for (const day of week.contributionDays) {
+        dayMap.set(day.date, day.contributionCount);
+      }
+    }
+  }
+
+  const days = Array.from(dayMap.entries()).map(([date, contributionCount]) => ({
+    date,
+    contributionCount,
+  }));
+
+  const stars = user.repositories.nodes.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
+
+  // Aggregate language bytes
+  const langTotals = new Map();
+  for (const repo of user.repositories.nodes) {
+    for (const edge of repo.languages.edges) {
+      const name = edge.node.name;
+      const color = edge.node.color || '#A855F7';
+      const prev = langTotals.get(name) || { name, color, size: 0 };
+      prev.size += edge.size;
+      langTotals.set(name, prev);
+    }
+  }
+
+  const totalLangBytes = Array.from(langTotals.values()).reduce((s, l) => s + l.size, 0) || 1;
+  const topLangs = Array.from(langTotals.values())
+    .sort((a, b) => b.size - a.size)
+    .slice(0, 6)
+    .map((l) => ({
+      ...l,
+      pct: ((l.size / totalLangBytes) * 100).toFixed(1),
+      ratio: l.size / totalLangBytes,
+    }));
+
+  const streaks = computeStreaks(days);
+
+  return {
+    name: user.name || USERNAME,
+    stars,
+    totalCommits,
+    prs: user.pullRequests.totalCount,
+    issues: user.issues.totalCount,
+    contributedTo: user.repositoriesContributedTo.totalCount,
+    repos: user.repositories.totalCount,
+    topLangs,
+    streaks,
+  };
+}
+
+function buildStatsSvg(data) {
+  const W = 495;
+  const H = 215;
+  const rank = computeRank({
+    commits: data.totalCommits,
+    prs: data.prs,
+    issues: data.issues,
+    stars: data.stars,
+    repos: data.repos,
+  });
+
+  const r = 40;
+  const circ = 2 * Math.PI * r;
+  const dashOffset = (circ * (1 - rank.pct / 100)).toFixed(1);
+
+  const rows = [
+    { label: 'Total Stars Earned', value: formatNumber(data.stars), color: '#FACC15', icon: '★' },
+    { label: 'Total Commits', value: formatNumber(data.totalCommits), color: '#22D3EE', icon: '⚡' },
+    { label: 'Total PRs', value: formatNumber(data.prs), color: '#A855F7', icon: '⎇' },
+    { label: 'Total Issues', value: formatNumber(data.issues), color: '#F472B6', icon: '◈' },
+    { label: 'Contributed to', value: formatNumber(data.contributedTo), color: '#34D399', icon: '⬡' },
+  ];
+
+  const rowsSvg = rows
+    .map((row, i) => {
+      const y = 76 + i * 26;
+      const delay = (i * 0.15).toFixed(2);
+      return `  <g opacity="0.95">
+    <text x="26" y="${y}" fill="${row.color}" font-family="'Segoe UI', sans-serif" font-size="13">${row.icon}</text>
+    <text x="48" y="${y}" fill="#C9D1D9" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="600">${escapeXml(row.label)}:</text>
+    <text x="285" y="${y}" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">${escapeXml(row.value)}</text>
+    <line x1="26" y1="${y + 7}" x2="285" y2="${y + 7}" stroke="#21262D" stroke-width="0.7" />
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" begin="${delay}s" repeatCount="indefinite" />
+  </g>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="glowBg" cx="80%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0D1117" stroke="url(#borderGrad)" stroke-width="1.6" />
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="11" fill="url(#glowBg)" />
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#A855F7" font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" font-weight="700">${escapeXml(data.name)}'s GitHub Stats</text>
+  <circle cx="${W - 28}" cy="29" r="4" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="${W - 38}" y="33" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">LIVE</text>
+  <line x1="26" y1="46" x2="${W - 26}" y2="46" stroke="#21262D" stroke-width="1" />
+
+  <!-- Stats Rows -->
+${rowsSvg}
+
+  <!-- Animated Rank Ring -->
+  <g transform="translate(392, 126)">
+    <circle cx="0" cy="0" r="${r + 8}" fill="none" stroke="#A855F7" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="${r}" fill="none" stroke="#21262D" stroke-width="7" />
+    <circle cx="0" cy="0" r="${r}" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${circ.toFixed(1)}" transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" from="${circ.toFixed(1)}" to="${dashOffset}" dur="1.4s" fill="freeze" />
+    </circle>
+    <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="800">${rank.grade}</text>
+    <text x="0" y="60" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">RANK</text>
+  </g>
+</svg>
+`;
+}
+
+function buildLangsSvg(data) {
+  const W = 495;
+  const H = 215;
+  const barW = W - 52;
+
+  // Stacked top bar
+  let accX = 26;
+  const stackedSegments = data.topLangs
+    .map((l) => {
+      const segW = Math.max(4, l.ratio * barW);
+      const seg = `<rect x="${accX.toFixed(1)}" y="60" width="${segW.toFixed(1)}" height="9" fill="${escapeXml(l.color)}" />`;
+      accX += segW;
+      return seg;
+    })
+    .join('\n      ');
+
+  // 2-column grid of languages with animated individual progress bars
+  const langItems = data.topLangs
+    .map((l, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const x = 26 + col * 226;
+      const y = 96 + row * 38;
+      const fillW = Math.max(8, l.ratio * 204).toFixed(1);
+      const delay = (i * 0.12).toFixed(2);
+      return `  <g transform="translate(${x}, ${y})">
+    <circle cx="5" cy="-4" r="4.5" fill="${escapeXml(l.color)}" />
+    <text x="16" y="0" fill="#E6EDF3" font-family="'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="600">${escapeXml(l.name)}</text>
+    <text x="204" y="0" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="11.5">${l.pct}%</text>
+    <rect x="0" y="8" width="204" height="5" rx="2.5" fill="#161B22" />
+    <rect x="0" y="8" width="0" height="5" rx="2.5" fill="${escapeXml(l.color)}">
+      <animate attributeName="width" from="0" to="${fillW}" dur="1.1s" begin="${delay}s" fill="freeze" />
+    </rect>
+  </g>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="borderGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="5s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <clipPath id="stackedClip">
+      <rect x="26" y="60" width="${barW}" height="9" rx="4.5" />
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0D1117" stroke="url(#borderGradL)" stroke-width="1.6" />
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#22D3EE" font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" font-weight="700">Most Used Languages</text>
+  <text x="${W - 26}" y="33" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">TOP ${data.topLangs.length}</text>
+  <line x1="26" y1="46" x2="${W - 26}" y2="46" stroke="#21262D" stroke-width="1" />
+
+  <!-- Stacked Bar -->
+  <rect x="26" y="60" width="${barW}" height="9" rx="4.5" fill="#161B22" />
+  <g clip-path="url(#stackedClip)">
+    ${stackedSegments}
+  </g>
+
+  <!-- Language Bars -->
+${langItems}
+</svg>
+`;
+}
+
+function buildStreakSvg(data) {
+  const W = 740;
+  const H = 195;
+  const s = data.streaks;
+
+  const totalRange = `${formatFullDate(s.firstActiveDate)} - Present`;
+  const curRange =
+    s.currentStreak > 0
+      ? `${formatShortDate(s.currentStart)} - ${formatShortDate(s.currentEnd)}`
+      : 'No active streak';
+  const longRange =
+    s.longestStreak > 0
+      ? `${formatShortDate(s.longestStart)} - ${formatShortDate(s.longestEnd)}`
+      : '—';
+
+  const r = 38;
+  const circ = (2 * Math.PI * r).toFixed(1);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="borderGradS" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0D1117" stroke="url(#borderGradS)" stroke-width="1.6" />
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="11" fill="url(#centerGlow)" />
+
+  <!-- Dividers -->
+  <line x1="246" y1="28" x2="246" y2="${H - 28}" stroke="#21262D" stroke-width="1.5" />
+  <line x1="494" y1="28" x2="494" y2="${H - 28}" stroke="#21262D" stroke-width="1.5" />
+
+  <!-- Left: Total Contributions -->
+  <g transform="translate(123, 0)">
+    <text x="0" y="84" text-anchor="middle" fill="#60A5FA" font-family="'Segoe UI', sans-serif" font-size="30" font-weight="800">${formatNumber(s.totalContributions)}</text>
+    <text x="0" y="114" text-anchor="middle" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Total Contributions</text>
+    <text x="0" y="138" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">${escapeXml(totalRange)}</text>
+  </g>
+
+  <!-- Center: Current Streak -->
+  <g transform="translate(370, 0)">
+    <circle cx="0" cy="76" r="${r + 7}" fill="none" stroke="#A855F7" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="5 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 76" to="360 0 76" dur="14s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="76" r="${r}" fill="none" stroke="#21262D" stroke-width="5.5" />
+    <circle cx="0" cy="76" r="${r}" fill="none" stroke="#A855F7" stroke-width="5.5" stroke-linecap="round"
+      stroke-dasharray="${circ}" stroke-dashoffset="0" transform="rotate(-90 0 76)">
+      <animate attributeName="stroke" values="#A855F7;#22D3EE;#A855F7" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <!-- Flame badge -->
+    <circle cx="0" cy="38" r="10" fill="#0D1117" />
+    <text x="0" y="42" text-anchor="middle" font-size="13">🔥
+      <animate attributeName="opacity" values="1;0.55;1" dur="1.4s" repeatCount="indefinite" />
+    </text>
+    <text x="0" y="85" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="800">${s.currentStreak}</text>
+    <text x="0" y="138" text-anchor="middle" fill="#A855F7" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700">Current Streak</text>
+    <text x="0" y="160" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">${escapeXml(curRange)}</text>
+  </g>
+
+  <!-- Right: Longest Streak -->
+  <g transform="translate(617, 0)">
+    <text x="0" y="84" text-anchor="middle" fill="#60A5FA" font-family="'Segoe UI', sans-serif" font-size="30" font-weight="800">${s.longestStreak}</text>
+    <text x="0" y="114" text-anchor="middle" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Longest Streak</text>
+    <text x="0" y="138" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">${escapeXml(longRange)}</text>
+  </g>
+</svg>
+`;
+}
+
+async function main() {
+  if (!TOKEN) {
+    throw new Error('GITHUB_TOKEN environment variable is required to query GitHub GraphQL API');
+  }
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const data = await fetchUserData();
+
+  fs.writeFileSync(path.join(OUT_DIR, 'stats.svg'), buildStatsSvg(data), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'langs.svg'), buildLangsSvg(data), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'streak.svg'), buildStreakSvg(data), 'utf8');
+  console.log('Generated stats.svg, langs.svg, streak.svg in', OUT_DIR);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

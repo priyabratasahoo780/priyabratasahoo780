@@ -86,15 +86,13 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=18&duration=3500&pause=800&color=22D3EE&vCenter=true&width=450&lines=%F0%9F%93%8A+GitHub+Analytics" alt="GitHub Analytics" />
 
-<!-- Table layout = most reliable way for side-by-side images on GitHub -->
-
-| ![GitHub Stats](https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/stats.svg) | ![Top Languages](https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/langs.svg) |
-| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+<p align="center">
+  <img src="https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/stats.svg" alt="GitHub Stats" width="49%" />
+  <img src="https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/langs.svg" alt="Top Languages" width="49%" />
+</p>
 
 <div align="center">
-
-![GitHub Streak](https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/streak.svg)
-
+  <img src="https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/streak.svg" alt="GitHub Streak" width="82%" />
 </div>
 
 ---
