@@ -535,7 +535,8 @@ ${uses}
 `;
 }
 
-function buildActivitySvg(days) {
+function buildActivitySvg(data) {
+  const days = data.days;
   const W = 880;
   const H = 260;
   const today = new Date().toISOString().slice(0, 10);
@@ -656,7 +657,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'langs.svg'), buildLangsSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'streak.svg'), buildStreakSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'views.svg'), await buildViewsSvg(viewsCount), 'utf8');
-  fs.writeFileSync(path.join(OUT_DIR, 'activity.svg'), buildActivitySvg(data.days), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'activity.svg'), buildActivitySvg(data), 'utf8');
   console.log('Generated stats.svg, langs.svg, streak.svg, views.svg, activity.svg in', OUT_DIR);
 }
 
