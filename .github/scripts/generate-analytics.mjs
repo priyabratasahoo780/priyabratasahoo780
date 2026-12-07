@@ -535,10 +535,28 @@ ${uses}
 `;
 }
 
+function buildSmoothPath(pts) {
+  if (pts.length === 0) return '';
+  if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i === 0 ? i : i - 1];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return d;
+}
+
 function buildActivitySvg(data) {
   const days = data.days;
   const W = 880;
-  const H = 260;
+  const H = 285;
   const today = new Date().toISOString().slice(0, 10);
   const recent = [...days]
     .filter((d) => d.date <= today)
@@ -547,11 +565,12 @@ function buildActivitySvg(data) {
 
   const padL = 56;
   const padR = 28;
-  const padT = 58;
+  const padT = 68;
   const padB = 42;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
+  const total30 = recent.reduce((s, d) => s + d.contributionCount, 0);
   const maxVal = Math.max(5, ...recent.map((d) => d.contributionCount));
   const stepX = recent.length > 1 ? plotW / (recent.length - 1) : plotW;
 
@@ -561,9 +580,8 @@ function buildActivitySvg(data) {
     return { x, y, count: d.contributionCount, date: d.date };
   });
 
-  const linePath = pts
-    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-    .join(' ');
+  const peakPt = pts.reduce((best, p) => (p.count > best.count ? p : best), pts[0] || { x: padL, y: padT, count: 0 });
+  const linePath = buildSmoothPath(pts);
   const areaPath =
     pts.length > 0
       ? `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
@@ -589,9 +607,20 @@ function buildActivitySvg(data) {
   const dots = pts
     .map((p, i) => {
       const delay = (i * 0.08).toFixed(2);
-      return `  <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
-    <animate attributeName="r" values="3;4.5;3" dur="2.6s" begin="${delay}s" repeatCount="indefinite" />
-  </circle>`;
+      const isPeak = p === peakPt && p.count > 0;
+      return `  <g>
+    ${
+      isPeak
+        ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="none" stroke="#22D3EE" stroke-width="1.5">
+      <animate attributeName="r" values="5;14;5" dur="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="2.2s" repeatCount="indefinite" />
+    </circle>`
+        : ''
+    }
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isPeak ? '4.5' : '3.2'}" fill="#FFFFFF" stroke="${isPeak ? '#22D3EE' : '#A855F7'}" stroke-width="2">
+      <animate attributeName="r" values="${isPeak ? '4;5.5;4' : '2.8;4.2;2.8'}" dur="2.4s" begin="${delay}s" repeatCount="indefinite" />
+    </circle>
+  </g>`;
     })
     .join('\n');
 
@@ -599,32 +628,70 @@ function buildActivitySvg(data) {
   <defs>
     <linearGradient id="actBorder" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#A855F7">
-        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="5s" repeatCount="indefinite" />
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#EC4899;#A855F7" dur="5s" repeatCount="indefinite" />
       </stop>
       <stop offset="100%" stop-color="#22D3EE">
-        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
+        <animate attributeName="stop-color" values="#22D3EE;#EC4899;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
       </stop>
     </linearGradient>
     <linearGradient id="areaFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.42" />
-      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02" />
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.01" />
     </linearGradient>
     <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="50%" stop-color="#EC4899" />
       <stop offset="100%" stop-color="#22D3EE" />
     </linearGradient>
+    <linearGradient id="scannerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="plotClip">
+      <rect x="${padL}" y="${padT - 12}" width="${plotW}" height="${plotH + 16}" />
+    </clipPath>
   </defs>
 
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0D1117" stroke="url(#actBorder)" stroke-width="1.6" />
-  <text x="26" y="32" fill="#E6EDF3" font-family="'Segoe UI', -apple-system, sans-serif" font-size="15" font-weight="700">${escapeXml(data.name)}'s Contribution Graph (Last 30 Days)</text>
-  <circle cx="${W - 28}" cy="27" r="4" fill="#22C55E">
-    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0D1117" stroke="url(#actBorder)" stroke-width="1.8" />
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#E6EDF3" font-family="'Segoe UI', -apple-system, sans-serif" font-size="15.5" font-weight="800">${escapeXml(data.name)}'s Contribution Graph</text>
+  <rect x="330" y="17" width="110" height="22" rx="11" fill="#161B22" stroke="#A855F7" stroke-width="1" />
+  <text x="385" y="32" text-anchor="middle" fill="#E9D5FF" font-family="'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">30D: ${formatNumber(total30)}</text>
+  <rect x="448" y="17" width="114" height="22" rx="11" fill="#161B22" stroke="#22D3EE" stroke-width="1" />
+  <text x="505" y="32" text-anchor="middle" fill="#22D3EE" font-family="'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">PEAK: ${peakPt.count}/DAY</text>
+
+  <circle cx="${W - 28}" cy="28" r="4" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite" />
   </circle>
-  <text x="${W - 38}" y="31" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">LIVE</text>
+  <text x="${W - 38}" y="32" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">LIVE</text>
+  <line x1="26" y1="48" x2="${W - 26}" y2="48" stroke="#21262D" stroke-width="1" />
 
 ${gridLines}
+
+  <!-- Scanner Beam inside plot -->
+  <g clip-path="url(#plotClip)">
+    <rect x="${padL - 80}" y="${padT - 10}" width="80" height="${plotH + 10}" fill="url(#scannerBeam)">
+      <animate attributeName="x" from="${padL - 80}" to="${W - padR}" dur="4.2s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Area + Smooth Glow Curve -->
   <path d="${areaPath}" fill="url(#areaFill)" />
-  <path d="${linePath}" fill="none" stroke="url(#lineStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="${linePath}" fill="none" stroke="url(#lineStroke)" stroke-width="6" stroke-opacity="0.22" stroke-linecap="round" />
+  <path d="${linePath}" fill="none" stroke="url(#lineStroke)" stroke-width="2.8" stroke-linecap="round" />
+
+  <!-- Traveling Glowing Pulse Comet along the curve -->
+  <circle r="5" fill="#22D3EE">
+    <animateMotion dur="4.2s" repeatCount="indefinite" path="${linePath}" />
+    <animate attributeName="r" values="4;6.5;4" dur="1.2s" repeatCount="indefinite" />
+  </circle>
+  <circle r="10" fill="#A855F7" opacity="0.35">
+    <animateMotion dur="4.2s" repeatCount="indefinite" path="${linePath}" />
+  </circle>
+
 ${dots}
 ${xLabels}
 </svg>
