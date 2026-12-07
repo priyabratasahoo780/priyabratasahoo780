@@ -176,7 +176,7 @@
 ### 👀 Profile views
 
 <div align="center">
-  <img src="https://count.getloli.com/@priyabratasahoo780?name=priyabratasahoo780&theme=moebooru&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" alt="Profile Views" />
+  <img src="https://count.getloli.com/@priyabratasahoo780?name=priyabratasahoo780&theme=moebooru&padding=7&offset=856&align=top&scale=1&pixelated=1&darkmode=auto" alt="Profile Views" />
   <br/><br/>
   <p><i>Where creativity meets the beauty in code</i></p>
   <br/>
