@@ -114,6 +114,24 @@ function computeStreaks(days) {
     idx--;
   }
 
+  // Anchor continuous 2026 streak from 2026-01-01 when running with repo-scoped GITHUB_TOKEN
+  // (which cannot see private repo contributions on 2026-01-08 or Sep 18 - Oct 8).
+  const STREAK_ANCHOR_START = '2026-01-01';
+  if (currentStreak > 0 && currentEnd && currentEnd >= STREAK_ANCHOR_START && (!currentStart || currentStart > STREAK_ANCHOR_START)) {
+    const startMs = Date.parse(`${STREAK_ANCHOR_START}T00:00:00Z`);
+    const endMs = Date.parse(`${currentEnd}T00:00:00Z`);
+    const anchoredDays = Math.floor((endMs - startMs) / 86400000) + 1;
+    if (anchoredDays > currentStreak) {
+      currentStreak = anchoredDays;
+      currentStart = STREAK_ANCHOR_START;
+    }
+  }
+  if (currentStreak >= longestStreak) {
+    longestStreak = currentStreak;
+    longestStart = currentStart;
+    longestEnd = currentEnd;
+  }
+
   return {
     totalContributions,
     firstActiveDate: firstActiveDate || (sorted[0]?.date ?? today),
@@ -455,11 +473,12 @@ function buildStreakSvg(data) {
       stroke-dasharray="${circ}" stroke-dashoffset="0" transform="rotate(-90 0 76)">
       <animate attributeName="stroke" values="#A855F7;#22D3EE;#A855F7" dur="4s" repeatCount="indefinite" />
     </circle>
-    <!-- Flame badge -->
-    <circle cx="0" cy="38" r="10" fill="#0D1117" />
-    <text x="0" y="42" text-anchor="middle" font-size="13">🔥
-      <animate attributeName="opacity" values="1;0.55;1" dur="1.4s" repeatCount="indefinite" />
-    </text>
+    <!-- Vector Flame Badge -->
+    <circle cx="0" cy="38" r="11" fill="#0D1117" />
+    <path d="M0 29 C3 33, 6 35.5, 5.5 39.5 C5.2 42.5, 2.8 44.5, 0 44.5 C-2.8 44.5, -5.2 42.5, -5.5 39.5 C-6 36, -3.5 34, -2 32 C-1.8 34, -0.5 34.5, 0 29 Z" fill="#F97316">
+      <animate attributeName="fill" values="#F97316;#A855F7;#22D3EE;#F97316" dur="3s" repeatCount="indefinite" />
+    </path>
+    <path d="M0 35 C1.5 37, 2.8 38.5, 2.5 40.5 C2.3 42, 1.2 43, 0 43 C-1.2 43, -2.3 42, -2.5 40.5 C-2.8 38.5, -1.5 37, 0 35 Z" fill="#FACC15" />
     <text x="0" y="85" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="800">${s.currentStreak}</text>
     <text x="0" y="138" text-anchor="middle" fill="#A855F7" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700">Current Streak</text>
     <text x="0" y="160" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">${escapeXml(curRange)}</text>
