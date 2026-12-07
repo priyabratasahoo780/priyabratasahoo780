@@ -1,11 +1,5 @@
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=36&letterSpacing=3px&duration=2000&pause=1000&color=A855F7&center=true&vCenter=true&width=850&lines=PRIYABRATA+SAHOO;Full-Stack+MERN+Architect;Crafting+Digital+Experiences;Open+for+Innovation" alt="Typing SVG" />
-
-  <p align="center">
-    <img src="https://img.shields.io/badge/-%F0%9F%9A%80%20Available%20for%20Work-A855F7?style=for-the-badge&labelColor=111111" />
-    <img src="https://img.shields.io/badge/India-%F0%9F%87%AE%F0%9F%87%B3-22D3EE?style=for-the-badge&labelColor=111111" />
-    <img src="https://komarev.com/ghpvc/?username=priyabratasahoo780&style=for-the-badge&color=A855F7&label=PORTFOLIO+VIEWS" />
-  </p>
+  <img src="./assets/hero.svg" alt="Priyabrata Sahoo - Full-Stack MERN Architect" width="100%" />
 </div>
 
 ---

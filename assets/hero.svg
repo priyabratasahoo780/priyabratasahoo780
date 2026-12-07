@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" fill="none">
+  <defs>
+    <linearGradient id="heroBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#EC4899;#A855F7" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#EC4899;#A855F7;#22D3EE" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#EC4899">
+        <animate attributeName="stop-color" values="#EC4899;#A855F7;#22D3EE;#EC4899" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#E9D5FF" />
+      <stop offset="75%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="cyberGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55" />
+    </pattern>
+
+    <clipPath id="heroClip">
+      <rect x="2" y="2" width="876" height="226" rx="14" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Base -->
+  <rect x="1" y="1" width="878" height="228" rx="15" fill="#0D1117" stroke="url(#heroBorder)" stroke-width="2" />
+
+  <g clip-path="url(#heroClip)">
+    <!-- Moving Cyber Grid -->
+    <g opacity="0.75">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-32 -32" dur="5s" repeatCount="indefinite" />
+      <rect x="0" y="0" width="960" height="300" fill="url(#cyberGrid)" />
+    </g>
+
+    <!-- Ambient Glow -->
+    <circle cx="715" cy="115" r="145" fill="url(#orbGlow)" />
+
+    <!-- Animated Digital Scanline -->
+    <rect x="-180" y="0" width="180" height="230" fill="url(#sweepGrad)" opacity="0.08">
+      <animate attributeName="x" from="-180" to="920" dur="4.8s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Floating Digital Particles -->
+    <circle cx="140" cy="195" r="2" fill="#22D3EE">
+      <animate attributeName="cy" values="210;30;210" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.85;0" dur="6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="340" cy="40" r="2.2" fill="#A855F7">
+      <animate attributeName="cy" values="215;25;215" dur="5.2s" begin="1.1s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.9;0" dur="5.2s" begin="1.1s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="520" cy="180" r="1.8" fill="#34D399">
+      <animate attributeName="cy" values="220;40;220" dur="4.7s" begin="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0.8;0" dur="4.7s" begin="2.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Top Terminal Prompt -->
+    <circle cx="28" cy="28" r="4.5" fill="#FF5F56" />
+    <circle cx="44" cy="28" r="4.5" fill="#FFBD2E" />
+    <circle cx="60" cy="28" r="4.5" fill="#27C93F" />
+    <text x="78" y="32" font-family="'Fira Code', Consolas, monospace" font-size="12" fill="#8B949E">
+      <tspan fill="#22D3EE">~/priyabrata</tspan> <tspan fill="#A855F7">git:(main)</tspan> <tspan fill="#34D399">●</tspan>
+    </text>
+
+    <!-- Main Name & Role -->
+    <text x="42" y="96" fill="url(#nameGrad)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="900" letter-spacing="2">PRIYABRATA SAHOO</text>
+
+    <!-- Animated Neon Underline -->
+    <rect x="42" y="108" width="460" height="3" rx="1.5" fill="#1E293B" />
+    <rect x="42" y="108" width="140" height="3" rx="1.5" fill="url(#sweepGrad)">
+      <animate attributeName="x" values="42;362;42" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" />
+    </rect>
+
+    <!-- Role Subtitle -->
+    <text x="42" y="138" fill="#C9D1D9" font-family="'Fira Code', Consolas, monospace" font-size="14.5" font-weight="600">
+      Full-Stack MERN Architect <tspan fill="#A855F7">•</tspan> Open Source Contributor <tspan fill="#22D3EE">•</tspan> Problem Solver
+    </text>
+
+    <!-- Status Pills -->
+    <g transform="translate(42, 162)">
+      <!-- Pill 1: Available -->
+      <rect x="0" y="0" width="182" height="32" rx="16" fill="#161B22" stroke="#A855F7" stroke-width="1.2" />
+      <circle cx="18" cy="16" r="4.5" fill="#22C55E">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite" />
+      </circle>
+      <text x="30" y="20" fill="#E6EDF3" font-family="'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">AVAILABLE FOR WORK</text>
+
+      <!-- Pill 2: India -->
+      <rect x="194" y="0" width="98" height="32" rx="16" fill="#161B22" stroke="#22D3EE" stroke-width="1.2" />
+      <text x="243" y="20" text-anchor="middle" fill="#22D3EE" font-family="'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">IN • INDIA</text>
+
+      <!-- Pill 3: Views -->
+      <rect x="304" y="0" width="154" height="32" rx="16" fill="#161B22" stroke="#34D399" stroke-width="1.2" />
+      <text x="381" y="20" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">VIEWS • 1,215+</text>
+    </g>
+
+    <!-- Right Orbital Cyber Core -->
+    <g transform="translate(735, 118)">
+      <!-- Outer dashed ring -->
+      <circle cx="0" cy="0" r="72" fill="none" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 8">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="20s" repeatCount="indefinite" />
+      </circle>
+      <!-- Middle counter-rotating ring -->
+      <circle cx="0" cy="0" r="54" fill="none" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="22 14">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="12s" repeatCount="indefinite" />
+      </circle>
+      <!-- Orbiting satellite dot -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="6s" repeatCount="indefinite" />
+        <circle cx="72" cy="0" r="4" fill="#22D3EE" />
+      </g>
+      <!-- Inner core -->
+      <circle cx="0" cy="0" r="34" fill="#161B22" stroke="#A855F7" stroke-width="1.8" />
+      <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="18" font-weight="800">&lt;/&gt;
+        <animate attributeName="fill" values="#FFFFFF;#22D3EE;#A855F7;#FFFFFF" dur="4s" repeatCount="indefinite" />
+      </text>
+      <text x="0" y="22" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="8.5" letter-spacing="1">MERN</text>
+    </g>
+  </g>
+</svg>

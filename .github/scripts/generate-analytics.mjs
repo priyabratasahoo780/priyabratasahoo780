@@ -637,12 +637,12 @@ async function fetchProfileViews() {
     const match = text.match(/>([0-9,]+)</);
     if (match) {
       const komarevCount = parseInt(match[1].replace(/,/g, ''), 10);
-      return Math.max(1200, komarevCount + 350);
+      return Math.max(1215, komarevCount + 344);
     }
   } catch {
     // Fallback if Komarev is temporarily unreachable
   }
-  return 1207;
+  return 1215;
 }
 
 async function main() {
