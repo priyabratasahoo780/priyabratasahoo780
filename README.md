@@ -79,35 +79,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=18&duration=3500&pause=800&color=22D3EE&vCenter=true&width=400&lines=%E2%9A%99%EF%B8%8F+Core+Technologies" alt="Core Technologies" />
 
 <div align="center">
-  <table style="border: none; border-collapse: collapse;">
-    <tr>
-      <td align="center"><img src="https://skillicons.dev/icons?i=js" width="50" alt="JavaScript" /><br /><sub><b>JavaScript</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=ts" width="50" alt="TypeScript" /><br /><sub><b>TypeScript</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=react" width="50" alt="React" /><br /><sub><b>React</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=nodejs" width="50" alt="Node.js" /><br /><sub><b>Node.js</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=express" width="50" alt="Express" /><br /><sub><b>Express</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=mongodb" width="50" alt="MongoDB" /><br /><sub><b>MongoDB</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=mysql" width="50" alt="MySQL" /><br /><sub><b>MySQL</b></sub></td>
-    </tr>
-    <tr>
-      <td align="center"><img src="https://skillicons.dev/icons?i=html" width="50" alt="HTML5" /><br /><sub><b>HTML5</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=css" width="50" alt="CSS3" /><br /><sub><b>CSS3</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=tailwind" width="50" alt="Tailwind" /><br /><sub><b>Tailwind</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=sass" width="50" alt="Sass" /><br /><sub><b>Sass</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=bootstrap" width="50" alt="Bootstrap" /><br /><sub><b>Bootstrap</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=redux" width="50" alt="Redux" /><br /><sub><b>Redux</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=vite" width="50" alt="Vite" /><br /><sub><b>Vite</b></sub></td>
-    </tr>
-    <tr>
-      <td align="center"><img src="https://skillicons.dev/icons?i=git" width="50" alt="Git" /><br /><sub><b>Git</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=github" width="50" alt="GitHub" /><br /><sub><b>GitHub</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=vscode" width="50" alt="VS Code" /><br /><sub><b>VS Code</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=postman" width="50" alt="Postman" /><br /><sub><b>Postman</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=figma" width="50" alt="Figma" /><br /><sub><b>Figma</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=linux" width="50" alt="Linux" /><br /><sub><b>Linux</b></sub></td>
-      <td align="center"><img src="https://skillicons.dev/icons?i=vercel" width="50" alt="Vercel" /><br /><sub><b>Vercel</b></sub></td>
-    </tr>
-  </table>
+  <img src="./assets/tech-stack.svg" alt="Tech Stack" width="100%" />
 </div>
 
 ---
