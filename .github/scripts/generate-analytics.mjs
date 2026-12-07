@@ -631,6 +631,218 @@ ${xLabels}
 `;
 }
 
+async function fetchLeetCodeData(lcUsername = 'Priyabrata_Sahoo780') {
+  const query = `
+    query getUserProfile($username: String!) {
+      allQuestionsCount { difficulty count }
+      matchedUser(username: $username) {
+        username
+        profile { ranking }
+        submitStats: submitStatsGlobal {
+          acSubmissionNum { difficulty count }
+        }
+        userCalendar {
+          streak
+          totalActiveDays
+          submissionCalendar
+        }
+      }
+    }
+  `;
+  try {
+    const res = await fetch('https://leetcode.com/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Referer: 'https://leetcode.com' },
+      body: JSON.stringify({ query, variables: { username: lcUsername } }),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const u = json.data?.matchedUser;
+      if (u) {
+        const totals = Object.fromEntries(
+          (json.data.allQuestionsCount || []).map((q) => [q.difficulty, q.count])
+        );
+        const ac = Object.fromEntries(
+          (u.submitStats?.acSubmissionNum || []).map((q) => [q.difficulty, q.count])
+        );
+        let calendar = {};
+        try {
+          calendar = JSON.parse(u.userCalendar?.submissionCalendar || '{}');
+        } catch {
+          calendar = {};
+        }
+        return {
+          username: u.username,
+          ranking: u.profile?.ranking || 337530,
+          streak: u.userCalendar?.streak || 90,
+          activeDays: u.userCalendar?.totalActiveDays || 224,
+          solved: {
+            All: ac.All ?? 399,
+            Easy: ac.Easy ?? 302,
+            Medium: ac.Medium ?? 95,
+            Hard: ac.Hard ?? 2,
+          },
+          totals: {
+            All: totals.All ?? 4137,
+            Easy: totals.Easy ?? 979,
+            Medium: totals.Medium ?? 2160,
+            Hard: totals.Hard ?? 998,
+          },
+          calendar,
+        };
+      }
+    }
+  } catch {
+    // Fallback below
+  }
+  return {
+    username: lcUsername,
+    ranking: 337530,
+    streak: 90,
+    activeDays: 224,
+    solved: { All: 399, Easy: 302, Medium: 95, Hard: 2 },
+    totals: { All: 4137, Easy: 979, Medium: 2160, Hard: 998 },
+    calendar: {},
+  };
+}
+
+function buildLeetCodeSvg(lc) {
+  const W = 580;
+  const H = 338;
+  const r = 46;
+  const circ = 2 * Math.PI * r;
+  const totalSolved = Math.max(1, lc.solved.All);
+  const easyArc = (lc.solved.Easy / lc.totals.All) * circ;
+  const medArc = (lc.solved.Medium / lc.totals.All) * circ;
+  const hardArc = (lc.solved.Hard / lc.totals.All) * circ;
+  const solvedArc = Math.min(circ, ((lc.solved.All / lc.totals.All) * circ) * 2.2);
+
+  const bars = [
+    { label: 'Easy', val: lc.solved.Easy, max: lc.totals.Easy, color: '#22C55E', y: 92 },
+    { label: 'Medium', val: lc.solved.Medium, max: lc.totals.Medium, color: '#FFA116', y: 134 },
+    { label: 'Hard', val: lc.solved.Hard, max: lc.totals.Hard, color: '#EF4444', y: 176 },
+  ];
+
+  const barSvg = bars
+    .map((b, i) => {
+      const barW = 320;
+      const fillW = Math.max(6, (b.val / Math.max(1, b.max)) * barW).toFixed(1);
+      const delay = (i * 0.16).toFixed(2);
+      return `  <g transform="translate(226, ${b.y})">
+    <text x="0" y="0" fill="#E6EDF3" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600">${b.label}</text>
+    <text x="${barW}" y="0" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13" font-weight="700">${b.val} <tspan fill="#8B949E" font-weight="400">/ ${b.max}</tspan></text>
+    <rect x="0" y="9" width="${barW}" height="7" rx="3.5" fill="#161B22" />
+    <rect x="0" y="9" width="0" height="7" rx="3.5" fill="${b.color}">
+      <animate attributeName="width" from="0" to="${fillW}" dur="1.1s" begin="${delay}s" fill="freeze" />
+    </rect>
+  </g>`;
+    })
+    .join('\n');
+
+  // Build 52-week heatmap
+  const nowSec = Math.floor(Date.now() / 1000);
+  const daySec = 86400;
+  const todayDay = Math.floor(nowSec / daySec) * daySec;
+  const dayCounts = new Map();
+  for (const [ts, cnt] of Object.entries(lc.calendar || {})) {
+    const d = Math.floor(Number(ts) / daySec) * daySec;
+    dayCounts.set(d, (dayCounts.get(d) || 0) + Number(cnt));
+  }
+
+  const weeks = 52;
+  const cell = 7.5;
+  const gap = 2.5;
+  const heatStartX = 28;
+  const heatStartY = 236;
+  const cells = [];
+
+  for (let w = 0; w < weeks; w++) {
+    for (let d = 0; d < 7; d++) {
+      const daysAgo = (weeks - 1 - w) * 7 + (6 - d);
+      const ts = todayDay - daysAgo * daySec;
+      const cnt = dayCounts.get(ts) || 0;
+      let fill = '#161B22';
+      if (cnt >= 5) fill = '#4ADE80';
+      else if (cnt >= 3) fill = '#22C55E';
+      else if (cnt >= 2) fill = '#16A34A';
+      else if (cnt >= 1) fill = '#166534';
+
+      const x = (heatStartX + w * (cell + gap)).toFixed(1);
+      const y = (heatStartY + d * (cell + gap)).toFixed(1);
+      if (cnt > 0) {
+        const delay = ((w % 12) * 0.15).toFixed(2);
+        cells.push(
+          `  <rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1.8" fill="${fill}">` +
+            `<animate attributeName="opacity" values="0.72;1;0.72" dur="3s" begin="${delay}s" repeatCount="indefinite" />` +
+            `</rect>`
+        );
+      } else {
+        cells.push(`  <rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1.8" fill="${fill}" />`);
+      }
+    }
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="lcBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA116">
+        <animate attributeName="stop-color" values="#FFA116;#A855F7;#22D3EE;#FFA116" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#FFA116;#A855F7" dur="5s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <linearGradient id="lcRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA116" />
+      <stop offset="55%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="lcGlow" cx="22%" cy="42%" r="35%">
+      <stop offset="0%" stop-color="#FFA116" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="#0D1117" stroke="url(#lcBorder)" stroke-width="1.8" />
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="13" fill="url(#lcGlow)" />
+
+  <!-- Header -->
+  <g transform="translate(26, 20)">
+    <path d="M16.5 14.5 L12.2 18.8 C10.4 20.6 7.5 20.6 5.7 18.8 L3.2 16.3 C1.4 14.5 1.4 11.6 3.2 9.8 L10.6 2.4 C11.4 1.6 12.6 1.6 13.4 2.4 C14.2 3.2 14.2 4.4 13.4 5.2 L6.0 12.6 C5.6 13.0 5.6 13.7 6.0 14.1 L8.5 16.6 C8.9 17.0 9.6 17.0 10.0 16.6 L14.3 12.3 C15.1 11.5 16.3 11.5 17.1 12.3 C17.9 13.1 17.9 14.3 16.5 14.5 Z" fill="#FFA116" />
+    <path d="M10.5 14.2 H18.5" stroke="#E6EDF3" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+  <text x="54" y="37" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">${escapeXml(lc.username)}</text>
+  <text x="${W - 28}" y="36" text-anchor="end" fill="#FFA116" font-family="'Fira Code', Consolas, monospace" font-size="14" font-weight="700">#${formatNumber(lc.ranking)}</text>
+  <line x1="26" y1="52" x2="${W - 26}" y2="52" stroke="#21262D" stroke-width="1" />
+
+  <!-- Animated Ring -->
+  <g transform="translate(115, 134)">
+    <circle cx="0" cy="0" r="${r + 9}" fill="none" stroke="#FFA116" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="5 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="${r}" fill="none" stroke="#161B22" stroke-width="7.5" />
+    <circle cx="0" cy="0" r="${r}" fill="none" stroke="url(#lcRing)" stroke-width="7.5" stroke-linecap="round"
+      stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${circ.toFixed(1)}" transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" from="${circ.toFixed(1)}" to="${(circ - solvedArc).toFixed(1)}" dur="1.3s" fill="freeze" />
+    </circle>
+    <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="27" font-weight="800">${lc.solved.All}</text>
+    <text x="0" y="23" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="9.5" letter-spacing="1">SOLVED</text>
+  </g>
+
+  <!-- Difficulty Progress Bars -->
+${barSvg}
+
+  <!-- Heatmap Header -->
+  <line x1="26" y1="204" x2="${W - 26}" y2="204" stroke="#21262D" stroke-width="1" />
+  <text x="28" y="224" fill="#C9D1D9" font-family="'Fira Code', Consolas, monospace" font-size="12" font-weight="600">Heatmap (Last 52 Weeks)</text>
+  <text x="${W - 28}" y="224" text-anchor="end" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11">${lc.streak}d streak • ${lc.activeDays} active days</text>
+
+  <!-- Heatmap Cells -->
+${cells.join('\n')}
+</svg>
+`;
+}
+
 async function fetchProfileViews() {
   try {
     const res = await fetch(`https://komarev.com/ghpvc/?username=${USERNAME}`);
@@ -651,14 +863,19 @@ async function main() {
     throw new Error('GITHUB_TOKEN environment variable is required to query GitHub GraphQL API');
   }
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  const [data, viewsCount] = await Promise.all([fetchUserData(), fetchProfileViews()]);
+  const [data, viewsCount, lcData] = await Promise.all([
+    fetchUserData(),
+    fetchProfileViews(),
+    fetchLeetCodeData(),
+  ]);
 
   fs.writeFileSync(path.join(OUT_DIR, 'stats.svg'), buildStatsSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'langs.svg'), buildLangsSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'streak.svg'), buildStreakSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'views.svg'), await buildViewsSvg(viewsCount), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'activity.svg'), buildActivitySvg(data), 'utf8');
-  console.log('Generated stats.svg, langs.svg, streak.svg, views.svg, activity.svg in', OUT_DIR);
+  fs.writeFileSync(path.join(OUT_DIR, 'leetcode.svg'), buildLeetCodeSvg(lcData), 'utf8');
+  console.log('Generated stats, langs, streak, views, activity, leetcode SVGs in', OUT_DIR);
 }
 
 main().catch((err) => {

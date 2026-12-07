@@ -106,7 +106,7 @@
   <img src="https://img.shields.io/badge/Mode-Competitive-A855F7?style=for-the-badge&logo=leetcode&logoColor=black" />
 </p>
 
-[![LeetCode Stats](https://leetcard.jacoblin.cool/Priyabrata_Sahoo780?theme=dark&font=Fira%20Code&ext=heatmap)](https://leetcode.com/u/Priyabrata_Sahoo780/)
+[![LeetCode Stats](https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/leetcode.svg)](https://leetcode.com/u/Priyabrata_Sahoo780/)
 
 </div>
 
