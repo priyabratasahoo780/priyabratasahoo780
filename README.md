@@ -10,69 +10,48 @@
 
 ---
 
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=3000&pause=800&color=A855F7&center=true&vCenter=true&width=600&lines=%E2%9A%A1+About+Me;%F0%9F%A7%A0+Critical+Thinker;%F0%9F%9A%80+Full-Stack+Innovator" alt="About Me" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=3000&pause=800&color=A855F7&vCenter=true&width=500&lines=%F0%9F%A7%A0+About+Me;%E2%9A%A1+Full-Stack+MERN+Architect;%F0%9F%9A%80+Consistency+%3E+Motivation" alt="About Me" />
 
-  <br/><br/>
-
-  <table align="center" style="border: none; border-collapse: collapse;">
-    <tr>
-      <td align="left"><b>👤 Name</b></td>
-      <td align="left">Priyabrata Sahoo</td>
-      <td align="left"><b>🚀 Role</b></td>
-      <td align="left">Full-Stack MERN Developer</td>
-    </tr>
-    <tr>
-      <td align="left"><b>📍 Based</b></td>
-      <td align="left">India 🇮🇳</td>
-      <td align="left"><b>☕ Passion</b></td>
-      <td align="left">Coffee ⮕ Clean Code</td>
-    </tr>
-    <tr>
-      <td align="left"><b>📚 Stack</b></td>
-      <td align="left">MongoDB, React, Node</td>
-      <td align="left"><b>🌱 Learning</b></td>
-      <td align="left">TS, Next.js, Docker</td>
-    </tr>
-    <tr>
-      <td align="left"><b>🤝 Status</b></td>
-      <td colspan="3" align="left"><b>Open to Work</b> & Collaboration</td>
-    </tr>
-  </table>
-
-  <br/>
-
-  <p align="center">
-    <i>"I specialize in architecting <b>high-performance web solutions</b> and turning complex ideas<br/>
-    into <b>simple, beautiful, and intuitive</b> digital experiences."</i>
-  </p>
-
-  <br/>
-</div>
-
----
-
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=3000&pause=800&color=22D3EE&center=true&vCenter=true&width=600&lines=%F0%9F%8C%90+Let%27s+Connect!;%F0%9F%93%A7+Get+in+Touch;%F0%9F%A4%9D+Collaboration+Opportunities" alt="Connect" />
-
-  <p>
-    <a href="https://github.com/priyabratasahoo780" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-    </a>
-    <a href="https://www.linkedin.com/in/priyabratasahoo780" target="_blank">
-      <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-    </a>
-    <a href="https://leetcode.com/u/Priyabrata_Sahoo780" target="_blank">
-      <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" />
-    </a>
-    <a href="https://x.com/PRIYABRATA_780" target="_blank">
-      <img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white" alt="Twitter" />
-    </a>
-    <a href="mailto:priyabratasahoo780@gmail.com" target="_blank">
-      <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" />
-    </a>
-  </p>
-</div>
+<table>
+  <tr>
+    <td width="58%" valign="top">
+      <h3>👋 Hi, welcome!</h3>
+      <ul>
+        <li>🎓 <b>Full-Stack MERN Architect</b> &amp; <b>CSE Undergraduate</b> from India 🇮🇳</li>
+        <li>💻 Practicing <b>DSA</b> &amp; sharpening algorithms on <b>LeetCode</b></li>
+        <li>⚛️ Crafting modern UIs with <b>React, TypeScript &amp; Tailwind CSS</b></li>
+        <li>🌐 Building scalable backends with <b>Node.js, Express, MongoDB &amp; MySQL</b></li>
+        <li>🤝 Contributing to <b>Open Source</b> (GSSoC '26) &amp; shipping real-world projects</li>
+        <li>🎯 <b>Goal:</b> <i>Turning complex ideas into simple, high-performance digital experiences</i></li>
+        <li>⚡ <b>Belief:</b> <code>Consistency &gt; Motivation</code></li>
+      </ul>
+      <br/>
+      <p><b>🔗 Let's Connect</b></p>
+      <p>
+        <a href="https://github.com/priyabratasahoo780" target="_blank">
+          <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+        </a>
+        <a href="https://www.linkedin.com/in/priyabratasahoo780" target="_blank">
+          <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+        </a>
+        <a href="https://leetcode.com/u/Priyabrata_Sahoo780" target="_blank">
+          <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" />
+        </a>
+        <a href="https://x.com/PRIYABRATA_780" target="_blank">
+          <img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white" alt="Twitter" />
+        </a>
+        <a href="mailto:priyabratasahoo780@gmail.com" target="_blank">
+          <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" />
+        </a>
+      </p>
+    </td>
+    <td width="42%" valign="middle" align="center">
+      <img src="./assets/coding-vibe.png" alt="Coding Vibe" width="100%" />
+      <br/><br/>
+      <sub><i>"Coffee ⮕ Clean Code ⮕ Ship"</i></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
