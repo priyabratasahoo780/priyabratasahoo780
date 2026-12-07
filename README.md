@@ -130,7 +130,7 @@
 
 <br/><br/>
 
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=priyabratasahoo780&theme=tokyo-night&hide_border=true&area=true&radius=10&bg_color=0D1117&color=A855F7&line=A855F7&point=ffffff)](https://github.com/priyabratasahoo780)
+[![Activity Graph](https://raw.githubusercontent.com/priyabratasahoo780/priyabratasahoo780/output/activity.svg)](https://github.com/priyabratasahoo780)
 
 </div>
 

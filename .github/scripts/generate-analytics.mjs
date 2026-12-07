@@ -250,6 +250,7 @@ async function fetchUserData() {
     repos: user.repositories.totalCount,
     topLangs,
     streaks,
+    days,
   };
 }
 
@@ -534,6 +535,101 @@ ${uses}
 `;
 }
 
+function buildActivitySvg(days) {
+  const W = 880;
+  const H = 260;
+  const today = new Date().toISOString().slice(0, 10);
+  const recent = [...days]
+    .filter((d) => d.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-30);
+
+  const padL = 56;
+  const padR = 28;
+  const padT = 58;
+  const padB = 42;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const maxVal = Math.max(5, ...recent.map((d) => d.contributionCount));
+  const stepX = recent.length > 1 ? plotW / (recent.length - 1) : plotW;
+
+  const pts = recent.map((d, i) => {
+    const x = padL + i * stepX;
+    const y = padT + plotH - (d.contributionCount / maxVal) * plotH;
+    return { x, y, count: d.contributionCount, date: d.date };
+  });
+
+  const linePath = pts
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(' ');
+  const areaPath =
+    pts.length > 0
+      ? `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+      : '';
+
+  const gridLines = [0, 0.25, 0.5, 0.75, 1]
+    .map((t) => {
+      const y = (padT + plotH * (1 - t)).toFixed(1);
+      const val = Math.round(maxVal * t);
+      return `  <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#21262D" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="${padL - 10}" y="${Number(y) + 4}" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">${val}</text>`;
+    })
+    .join('\n');
+
+  const xLabels = pts
+    .filter((_, i) => i % 5 === 0 || i === pts.length - 1)
+    .map(
+      (p) =>
+        `  <text x="${p.x.toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">${formatShortDate(p.date)}</text>`
+    )
+    .join('\n');
+
+  const dots = pts
+    .map((p, i) => {
+      const delay = (i * 0.08).toFixed(2);
+      return `  <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+    <animate attributeName="r" values="3;4.5;3" dur="2.6s" begin="${delay}s" repeatCount="indefinite" />
+  </circle>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
+  <defs>
+    <linearGradient id="actBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <linearGradient id="areaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02" />
+    </linearGradient>
+    <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0D1117" stroke="url(#actBorder)" stroke-width="1.6" />
+  <text x="26" y="32" fill="#E6EDF3" font-family="'Segoe UI', -apple-system, sans-serif" font-size="15" font-weight="700">${escapeXml(data.name)}'s Contribution Graph (Last 30 Days)</text>
+  <circle cx="${W - 28}" cy="27" r="4" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="${W - 38}" y="31" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">LIVE</text>
+
+${gridLines}
+  <path d="${areaPath}" fill="url(#areaFill)" />
+  <path d="${linePath}" fill="none" stroke="url(#lineStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+${dots}
+${xLabels}
+</svg>
+`;
+}
+
 async function fetchProfileViews() {
   try {
     const res = await fetch(`https://komarev.com/ghpvc/?username=${USERNAME}`);
@@ -560,7 +656,8 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'langs.svg'), buildLangsSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'streak.svg'), buildStreakSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'views.svg'), await buildViewsSvg(viewsCount), 'utf8');
-  console.log('Generated stats.svg, langs.svg, streak.svg, views.svg in', OUT_DIR);
+  fs.writeFileSync(path.join(OUT_DIR, 'activity.svg'), buildActivitySvg(data.days), 'utf8');
+  console.log('Generated stats.svg, langs.svg, streak.svg, views.svg, activity.svg in', OUT_DIR);
 }
 
 main().catch((err) => {
