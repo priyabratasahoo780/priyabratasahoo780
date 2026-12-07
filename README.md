@@ -116,23 +116,9 @@
 
 <div align="center">
 
-### 1. GirlScript Summer of Code (GSSoC '26) — `komalharshita/DevPath`
-
-<p>
-  <a href="https://github.com/komalharshita/DevPath/pull/1029" target="_blank">
-    <img src="https://img.shields.io/badge/GSSoC-2026-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="GSSoC 2026" />
-    <img src="https://img.shields.io/badge/PR-%231029%20Merged-A855F7?style=for-the-badge&logo=git&logoColor=white" alt="Merged PR #1029" />
-    <img src="https://img.shields.io/badge/Type-Refactor-22D3EE?style=for-the-badge" alt="Type Refactor" />
-  </a>
-</p>
-
-<a href="https://github.com/komalharshita/DevPath/pull/1029" target="_blank">
-  <img src="./assets/gssoc-devpath-pr1029.jpg" alt="GSSoC 2026 - komalharshita/DevPath PR #1029" width="85%" />
-</a>
-
-<p>
-  <sub><b>refactor: remove individual scoring weight constants</b> — Simplified scoring weights to use a single <code>SCORING_WEIGHTS</code> dictionary (<a href="https://github.com/komalharshita/DevPath/pull/1029">View Pull Request #1029</a>)</sub>
-</p>
+| # | Program & Repository | Pull Request | Type | Status |
+| :-: | :--- | :--- | :---: | :---: |
+| **1** | **GSSoC '26** · [komalharshita/DevPath](https://github.com/komalharshita/DevPath) | [#1029 — `refactor: remove individual scoring weight constants`](https://github.com/komalharshita/DevPath/pull/1029) | `Refactor` | ![Merged](https://img.shields.io/badge/Merged-A855F7?style=flat-square&logo=git&logoColor=white) |
 
 </div>
 
