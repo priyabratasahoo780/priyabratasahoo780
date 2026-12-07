@@ -46,9 +46,7 @@
       </p>
     </td>
     <td width="42%" valign="middle" align="center">
-      <img src="./assets/coding-vibe.png" alt="Coding Vibe" width="100%" />
-      <br/><br/>
-      <sub><i>"Coffee ⮕ Clean Code ⮕ Ship"</i></sub>
+      <img src="./assets/coding-vibe.svg" alt="Coding Vibe" width="100%" />
     </td>
   </tr>
 </table>
