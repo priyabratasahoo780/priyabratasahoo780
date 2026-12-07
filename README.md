@@ -156,3 +156,17 @@
 ![Made with love](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F%20in%20India-A855F7?style=for-the-badge)
 
 </div>
+
+<br/>
+
+<img src="./assets/divider.svg" width="100%" alt="Divider" />
+
+### 👀 Profile views
+
+<div align="center">
+  <img src="https://count.getloli.com/@priyabratasahoo780?name=priyabratasahoo780&theme=moebooru&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" alt="Profile Views" />
+  <br/><br/>
+  <p><i>Where creativity meets the beauty in code</i></p>
+  <br/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=15803d&height=110&section=footer&text=Thanks%20for%20visiting!&fontSize=24&fontColor=ffffff&fontAlignY=65&animation=twinkling" width="100%" alt="Thanks for visiting!" />
+</div>

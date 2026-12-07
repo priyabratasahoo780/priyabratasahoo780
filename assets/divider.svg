@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="20" viewBox="0 0 880 20" fill="none">
+  <defs>
+    <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0" />
+      <stop offset="35%" stop-color="#22c55e" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#4ade80" stop-opacity="1" />
+      <stop offset="65%" stop-color="#22c55e" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="10" x2="880" y2="10" stroke="url(#divLine)" stroke-width="1.5" />
+  <rect x="401" y="6" width="8" height="8" rx="1.5" fill="#166534">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="0s" repeatCount="indefinite" />
+  </rect>
+  <rect x="413" y="6" width="8" height="8" rx="1.5" fill="#15803d">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="0.2s" repeatCount="indefinite" />
+  </rect>
+  <rect x="425" y="6" width="8" height="8" rx="1.5" fill="#22c55e">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="0.4s" repeatCount="indefinite" />
+  </rect>
+  <rect x="437" y="6" width="8" height="8" rx="1.5" fill="#4ade80">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+  </rect>
+  <rect x="449" y="6" width="8" height="8" rx="1.5" fill="#22c55e">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="0.8s" repeatCount="indefinite" />
+  </rect>
+  <rect x="461" y="6" width="8" height="8" rx="1.5" fill="#15803d">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="1.0s" repeatCount="indefinite" />
+  </rect>
+  <rect x="473" y="6" width="8" height="8" rx="1.5" fill="#166534">
+    <animate attributeName="fill" values="#166534;#4ade80;#166534" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
+  </rect>
+</svg>
