@@ -494,33 +494,42 @@ function buildStreakSvg(data) {
 `;
 }
 
-function buildViewsSvg(count) {
+async function buildViewsSvg(count) {
   const digits = String(count).padStart(7, '0').split('');
-  const cardW = 42;
-  const gap = 8;
-  const totalW = digits.length * cardW + (digits.length - 1) * gap;
-  const W = totalW + 32;
-  const H = 76;
+  const uniqueDigits = [...new Set(digits)];
+  const spriteMap = new Map();
 
-  const cards = digits
-    .map((d, i) => {
-      const x = 16 + i * (cardW + gap);
-      const isActive = i >= digits.findIndex((c) => c !== '0');
-      const numColor = isActive ? '#4ADE80' : '#4B5563';
-      const borderColor = isActive ? '#22C55E' : '#21262D';
-      const delay = (i * 0.15).toFixed(2);
-      return `  <g transform="translate(${x}, 10)">
-    <rect x="0" y="0" width="${cardW}" height="56" rx="8" fill="#0D1117" stroke="${borderColor}" stroke-width="1.5" />
-    <line x1="4" y1="28" x2="${cardW - 4}" y2="28" stroke="#161B22" stroke-width="1" />
-    <text x="${cardW / 2}" y="38" text-anchor="middle" fill="${numColor}" font-family="'Fira Code', Consolas, monospace" font-size="26" font-weight="800">${d}
-      ${isActive ? `<animate attributeName="opacity" values="0.82;1;0.82" dur="2.4s" begin="${delay}s" repeatCount="indefinite" />` : ''}
-    </text>
-  </g>`;
+  await Promise.all(
+    uniqueDigits.map(async (d) => {
+      const url = `https://raw.githubusercontent.com/journey-ad/Moe-Counter/master/assets/theme/moebooru/${d}.gif`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Failed to fetch moebooru sprite ${d}: ${res.status}`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      spriteMap.set(d, `data:image/gif;base64,${buf.toString('base64')}`);
     })
+  );
+
+  const slotW = 45;
+  const slotH = 100;
+  const W = digits.length * slotW;
+  const H = slotH;
+
+  const defs = uniqueDigits
+    .map(
+      (d) =>
+        `    <image id="moe_${d}" width="${slotW}" height="${slotH}" href="${spriteMap.get(d)}" style="image-rendering: pixelated;" />`
+    )
+    .join('\n');
+
+  const uses = digits
+    .map((d, i) => `  <use href="#moe_${d}" x="${i * slotW}" y="0" />`)
     .join('\n');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
-${cards}
+  <defs>
+${defs}
+  </defs>
+${uses}
 </svg>
 `;
 }
@@ -550,7 +559,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'stats.svg'), buildStatsSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'langs.svg'), buildLangsSvg(data), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'streak.svg'), buildStreakSvg(data), 'utf8');
-  fs.writeFileSync(path.join(OUT_DIR, 'views.svg'), buildViewsSvg(viewsCount), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'views.svg'), await buildViewsSvg(viewsCount), 'utf8');
   console.log('Generated stats.svg, langs.svg, streak.svg, views.svg in', OUT_DIR);
 }
 
