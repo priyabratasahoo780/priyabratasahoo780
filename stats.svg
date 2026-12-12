@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="215" viewBox="0 0 495 215" fill="none">
+  <defs>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="glowBg" cx="80%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="493" height="213" rx="12" fill="#0D1117" stroke="url(#borderGrad)" stroke-width="1.6" />
+  <rect x="2" y="2" width="491" height="211" rx="11" fill="url(#glowBg)" />
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#A855F7" font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" font-weight="700">Priyabrata Sahoo's GitHub Stats</text>
+  <circle cx="467" cy="29" r="4" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="457" y="33" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">LIVE</text>
+  <line x1="26" y1="46" x2="469" y2="46" stroke="#21262D" stroke-width="1" />
+
+  <!-- Stats Rows -->
+  <g opacity="0.95">
+    <text x="26" y="76" fill="#FACC15" font-family="'Segoe UI', sans-serif" font-size="13">★</text>
+    <text x="48" y="76" fill="#C9D1D9" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="600">Total Stars Earned:</text>
+    <text x="285" y="76" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">5</text>
+    <line x1="26" y1="83" x2="285" y2="83" stroke="#21262D" stroke-width="0.7" />
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" begin="0.00s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0.95">
+    <text x="26" y="102" fill="#22D3EE" font-family="'Segoe UI', sans-serif" font-size="13">⚡</text>
+    <text x="48" y="102" fill="#C9D1D9" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="600">Total Commits:</text>
+    <text x="285" y="102" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">2,738</text>
+    <line x1="26" y1="109" x2="285" y2="109" stroke="#21262D" stroke-width="0.7" />
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" begin="0.15s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0.95">
+    <text x="26" y="128" fill="#A855F7" font-family="'Segoe UI', sans-serif" font-size="13">⎇</text>
+    <text x="48" y="128" fill="#C9D1D9" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="600">Total PRs:</text>
+    <text x="285" y="128" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">252</text>
+    <line x1="26" y1="135" x2="285" y2="135" stroke="#21262D" stroke-width="0.7" />
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" begin="0.30s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0.95">
+    <text x="26" y="154" fill="#F472B6" font-family="'Segoe UI', sans-serif" font-size="13">◈</text>
+    <text x="48" y="154" fill="#C9D1D9" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="600">Total Issues:</text>
+    <text x="285" y="154" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">26</text>
+    <line x1="26" y1="161" x2="285" y2="161" stroke="#21262D" stroke-width="0.7" />
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" begin="0.45s" repeatCount="indefinite" />
+  </g>
+  <g opacity="0.95">
+    <text x="26" y="180" fill="#34D399" font-family="'Segoe UI', sans-serif" font-size="13">⬡</text>
+    <text x="48" y="180" fill="#C9D1D9" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="600">Contributed to:</text>
+    <text x="285" y="180" text-anchor="end" fill="#FFFFFF" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700">20</text>
+    <line x1="26" y1="187" x2="285" y2="187" stroke="#21262D" stroke-width="0.7" />
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3.5s" begin="0.60s" repeatCount="indefinite" />
+  </g>
+
+  <!-- Animated Rank Ring -->
+  <g transform="translate(392, 126)">
+    <circle cx="0" cy="0" r="48" fill="none" stroke="#A855F7" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#21262D" stroke-width="7" />
+    <circle cx="0" cy="0" r="40" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" from="251.3" to="12.6" dur="1.4s" fill="freeze" />
+    </circle>
+    <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="800">S+</text>
+    <text x="0" y="60" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">RANK</text>
+  </g>
+</svg>

@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="285" viewBox="0 0 880 285" fill="none">
+  <defs>
+    <linearGradient id="actBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#EC4899;#A855F7" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#EC4899;#A855F7;#22D3EE" dur="5s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <linearGradient id="areaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.01" />
+    </linearGradient>
+    <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="scannerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="plotClip">
+      <rect x="56" y="56" width="796" height="191" />
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="283" rx="12" fill="#0D1117" stroke="url(#actBorder)" stroke-width="1.8" />
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#E6EDF3" font-family="'Segoe UI', -apple-system, sans-serif" font-size="15.5" font-weight="800">Priyabrata Sahoo's Contribution Graph</text>
+  <rect x="330" y="17" width="110" height="22" rx="11" fill="#161B22" stroke="#A855F7" stroke-width="1" />
+  <text x="385" y="32" text-anchor="middle" fill="#E9D5FF" font-family="'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">30D: 303</text>
+  <rect x="448" y="17" width="114" height="22" rx="11" fill="#161B22" stroke="#22D3EE" stroke-width="1" />
+  <text x="505" y="32" text-anchor="middle" fill="#22D3EE" font-family="'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">PEAK: 38/DAY</text>
+
+  <circle cx="852" cy="28" r="4" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite" />
+  </circle>
+  <text x="842" y="32" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10.5">LIVE</text>
+  <line x1="26" y1="48" x2="854" y2="48" stroke="#21262D" stroke-width="1" />
+
+  <line x1="56" y1="243.0" x2="852" y2="243.0" stroke="#21262D" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="46" y="247" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">0</text>
+  <line x1="56" y1="199.3" x2="852" y2="199.3" stroke="#21262D" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="46" y="203.3" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">10</text>
+  <line x1="56" y1="155.5" x2="852" y2="155.5" stroke="#21262D" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="46" y="159.5" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">19</text>
+  <line x1="56" y1="111.8" x2="852" y2="111.8" stroke="#21262D" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="46" y="115.8" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">29</text>
+  <line x1="56" y1="68.0" x2="852" y2="68.0" stroke="#21262D" stroke-width="1" stroke-dasharray="3 4" />
+  <text x="46" y="72" text-anchor="end" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">38</text>
+
+  <!-- Scanner Beam inside plot -->
+  <g clip-path="url(#plotClip)">
+    <rect x="-24" y="58" width="80" height="185" fill="url(#scannerBeam)">
+      <animate attributeName="x" from="-24" to="852" dur="4.2s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Area + Smooth Glow Curve -->
+  <path d="M 56.0 238.4 C 60.6 238.4, 74.3 238.4, 83.4 238.4 C 92.6 238.4, 101.7 245.3, 110.9 238.4 C 120.0 231.5, 129.2 203.1, 138.3 196.9 C 147.5 190.8, 156.6 194.6, 165.8 201.6 C 174.9 208.5, 184.1 241.5, 193.2 238.4 C 202.4 235.3, 211.5 203.9, 220.7 183.1 C 229.8 162.4, 239.0 104.8, 248.1 114.1 C 257.3 123.3, 266.4 226.1, 275.6 238.4 C 284.7 250.7, 293.9 189.3, 303.0 187.7 C 312.2 186.2, 321.3 220.7, 330.5 229.2 C 339.6 237.6, 348.8 248.4, 357.9 238.4 C 367.1 228.4, 376.2 177.8, 385.4 169.3 C 394.5 160.9, 403.7 178.5, 412.8 187.7 C 422.0 196.9, 431.1 235.3, 440.3 224.6 C 449.4 213.8, 458.6 129.4, 467.7 123.3 C 476.9 117.1, 486.0 168.5, 495.2 187.7 C 504.3 206.9, 513.5 230.0, 522.6 238.4 C 531.8 246.8, 540.9 247.6, 550.1 238.4 C 559.2 229.2, 568.4 193.9, 577.5 183.1 C 586.7 172.4, 595.8 177.8, 605.0 173.9 C 614.1 170.1, 623.3 162.4, 632.4 160.1 C 641.6 157.8, 650.7 150.9, 659.9 160.1 C 669.0 169.3, 678.2 226.9, 687.3 215.4 C 696.5 203.9, 705.6 90.3, 714.8 91.0 C 723.9 91.8, 733.1 223.8, 742.2 220.0 C 751.4 216.1, 760.5 64.2, 769.7 68.0 C 778.8 71.8, 788.0 216.9, 797.1 243.0 C 806.3 269.1, 815.4 224.6, 824.6 224.6 C 833.7 224.6, 847.4 239.9, 852.0 243.0 L 852.0 243.0 L 56.0 243.0 Z" fill="url(#areaFill)" />
+  <path d="M 56.0 238.4 C 60.6 238.4, 74.3 238.4, 83.4 238.4 C 92.6 238.4, 101.7 245.3, 110.9 238.4 C 120.0 231.5, 129.2 203.1, 138.3 196.9 C 147.5 190.8, 156.6 194.6, 165.8 201.6 C 174.9 208.5, 184.1 241.5, 193.2 238.4 C 202.4 235.3, 211.5 203.9, 220.7 183.1 C 229.8 162.4, 239.0 104.8, 248.1 114.1 C 257.3 123.3, 266.4 226.1, 275.6 238.4 C 284.7 250.7, 293.9 189.3, 303.0 187.7 C 312.2 186.2, 321.3 220.7, 330.5 229.2 C 339.6 237.6, 348.8 248.4, 357.9 238.4 C 367.1 228.4, 376.2 177.8, 385.4 169.3 C 394.5 160.9, 403.7 178.5, 412.8 187.7 C 422.0 196.9, 431.1 235.3, 440.3 224.6 C 449.4 213.8, 458.6 129.4, 467.7 123.3 C 476.9 117.1, 486.0 168.5, 495.2 187.7 C 504.3 206.9, 513.5 230.0, 522.6 238.4 C 531.8 246.8, 540.9 247.6, 550.1 238.4 C 559.2 229.2, 568.4 193.9, 577.5 183.1 C 586.7 172.4, 595.8 177.8, 605.0 173.9 C 614.1 170.1, 623.3 162.4, 632.4 160.1 C 641.6 157.8, 650.7 150.9, 659.9 160.1 C 669.0 169.3, 678.2 226.9, 687.3 215.4 C 696.5 203.9, 705.6 90.3, 714.8 91.0 C 723.9 91.8, 733.1 223.8, 742.2 220.0 C 751.4 216.1, 760.5 64.2, 769.7 68.0 C 778.8 71.8, 788.0 216.9, 797.1 243.0 C 806.3 269.1, 815.4 224.6, 824.6 224.6 C 833.7 224.6, 847.4 239.9, 852.0 243.0" fill="none" stroke="url(#lineStroke)" stroke-width="6" stroke-opacity="0.22" stroke-linecap="round" />
+  <path d="M 56.0 238.4 C 60.6 238.4, 74.3 238.4, 83.4 238.4 C 92.6 238.4, 101.7 245.3, 110.9 238.4 C 120.0 231.5, 129.2 203.1, 138.3 196.9 C 147.5 190.8, 156.6 194.6, 165.8 201.6 C 174.9 208.5, 184.1 241.5, 193.2 238.4 C 202.4 235.3, 211.5 203.9, 220.7 183.1 C 229.8 162.4, 239.0 104.8, 248.1 114.1 C 257.3 123.3, 266.4 226.1, 275.6 238.4 C 284.7 250.7, 293.9 189.3, 303.0 187.7 C 312.2 186.2, 321.3 220.7, 330.5 229.2 C 339.6 237.6, 348.8 248.4, 357.9 238.4 C 367.1 228.4, 376.2 177.8, 385.4 169.3 C 394.5 160.9, 403.7 178.5, 412.8 187.7 C 422.0 196.9, 431.1 235.3, 440.3 224.6 C 449.4 213.8, 458.6 129.4, 467.7 123.3 C 476.9 117.1, 486.0 168.5, 495.2 187.7 C 504.3 206.9, 513.5 230.0, 522.6 238.4 C 531.8 246.8, 540.9 247.6, 550.1 238.4 C 559.2 229.2, 568.4 193.9, 577.5 183.1 C 586.7 172.4, 595.8 177.8, 605.0 173.9 C 614.1 170.1, 623.3 162.4, 632.4 160.1 C 641.6 157.8, 650.7 150.9, 659.9 160.1 C 669.0 169.3, 678.2 226.9, 687.3 215.4 C 696.5 203.9, 705.6 90.3, 714.8 91.0 C 723.9 91.8, 733.1 223.8, 742.2 220.0 C 751.4 216.1, 760.5 64.2, 769.7 68.0 C 778.8 71.8, 788.0 216.9, 797.1 243.0 C 806.3 269.1, 815.4 224.6, 824.6 224.6 C 833.7 224.6, 847.4 239.9, 852.0 243.0" fill="none" stroke="url(#lineStroke)" stroke-width="2.8" stroke-linecap="round" />
+
+  <!-- Traveling Glowing Pulse Comet along the curve -->
+  <circle r="5" fill="#22D3EE">
+    <animateMotion dur="4.2s" repeatCount="indefinite" path="M 56.0 238.4 C 60.6 238.4, 74.3 238.4, 83.4 238.4 C 92.6 238.4, 101.7 245.3, 110.9 238.4 C 120.0 231.5, 129.2 203.1, 138.3 196.9 C 147.5 190.8, 156.6 194.6, 165.8 201.6 C 174.9 208.5, 184.1 241.5, 193.2 238.4 C 202.4 235.3, 211.5 203.9, 220.7 183.1 C 229.8 162.4, 239.0 104.8, 248.1 114.1 C 257.3 123.3, 266.4 226.1, 275.6 238.4 C 284.7 250.7, 293.9 189.3, 303.0 187.7 C 312.2 186.2, 321.3 220.7, 330.5 229.2 C 339.6 237.6, 348.8 248.4, 357.9 238.4 C 367.1 228.4, 376.2 177.8, 385.4 169.3 C 394.5 160.9, 403.7 178.5, 412.8 187.7 C 422.0 196.9, 431.1 235.3, 440.3 224.6 C 449.4 213.8, 458.6 129.4, 467.7 123.3 C 476.9 117.1, 486.0 168.5, 495.2 187.7 C 504.3 206.9, 513.5 230.0, 522.6 238.4 C 531.8 246.8, 540.9 247.6, 550.1 238.4 C 559.2 229.2, 568.4 193.9, 577.5 183.1 C 586.7 172.4, 595.8 177.8, 605.0 173.9 C 614.1 170.1, 623.3 162.4, 632.4 160.1 C 641.6 157.8, 650.7 150.9, 659.9 160.1 C 669.0 169.3, 678.2 226.9, 687.3 215.4 C 696.5 203.9, 705.6 90.3, 714.8 91.0 C 723.9 91.8, 733.1 223.8, 742.2 220.0 C 751.4 216.1, 760.5 64.2, 769.7 68.0 C 778.8 71.8, 788.0 216.9, 797.1 243.0 C 806.3 269.1, 815.4 224.6, 824.6 224.6 C 833.7 224.6, 847.4 239.9, 852.0 243.0" />
+    <animate attributeName="r" values="4;6.5;4" dur="1.2s" repeatCount="indefinite" />
+  </circle>
+  <circle r="10" fill="#A855F7" opacity="0.35">
+    <animateMotion dur="4.2s" repeatCount="indefinite" path="M 56.0 238.4 C 60.6 238.4, 74.3 238.4, 83.4 238.4 C 92.6 238.4, 101.7 245.3, 110.9 238.4 C 120.0 231.5, 129.2 203.1, 138.3 196.9 C 147.5 190.8, 156.6 194.6, 165.8 201.6 C 174.9 208.5, 184.1 241.5, 193.2 238.4 C 202.4 235.3, 211.5 203.9, 220.7 183.1 C 229.8 162.4, 239.0 104.8, 248.1 114.1 C 257.3 123.3, 266.4 226.1, 275.6 238.4 C 284.7 250.7, 293.9 189.3, 303.0 187.7 C 312.2 186.2, 321.3 220.7, 330.5 229.2 C 339.6 237.6, 348.8 248.4, 357.9 238.4 C 367.1 228.4, 376.2 177.8, 385.4 169.3 C 394.5 160.9, 403.7 178.5, 412.8 187.7 C 422.0 196.9, 431.1 235.3, 440.3 224.6 C 449.4 213.8, 458.6 129.4, 467.7 123.3 C 476.9 117.1, 486.0 168.5, 495.2 187.7 C 504.3 206.9, 513.5 230.0, 522.6 238.4 C 531.8 246.8, 540.9 247.6, 550.1 238.4 C 559.2 229.2, 568.4 193.9, 577.5 183.1 C 586.7 172.4, 595.8 177.8, 605.0 173.9 C 614.1 170.1, 623.3 162.4, 632.4 160.1 C 641.6 157.8, 650.7 150.9, 659.9 160.1 C 669.0 169.3, 678.2 226.9, 687.3 215.4 C 696.5 203.9, 705.6 90.3, 714.8 91.0 C 723.9 91.8, 733.1 223.8, 742.2 220.0 C 751.4 216.1, 760.5 64.2, 769.7 68.0 C 778.8 71.8, 788.0 216.9, 797.1 243.0 C 806.3 269.1, 815.4 224.6, 824.6 224.6 C 833.7 224.6, 847.4 239.9, 852.0 243.0" />
+  </circle>
+
+  <g>
+    
+    <circle cx="56.0" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.00s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="83.4" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.08s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="110.9" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.16s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="138.3" cy="196.9" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.24s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="165.8" cy="201.6" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.32s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="193.2" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.40s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="220.7" cy="183.1" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.48s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="248.1" cy="114.1" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.56s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="275.6" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.64s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="303.0" cy="187.7" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.72s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="330.5" cy="229.2" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.80s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="357.9" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.88s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="385.4" cy="169.3" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="0.96s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="412.8" cy="187.7" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.04s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="440.3" cy="224.6" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.12s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="467.7" cy="123.3" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.20s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="495.2" cy="187.7" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.28s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="522.6" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.36s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="550.1" cy="238.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.44s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="577.5" cy="183.1" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.52s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="605.0" cy="173.9" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.60s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="632.4" cy="160.1" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.68s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="659.9" cy="160.1" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.76s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="687.3" cy="215.4" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.84s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="714.8" cy="91.0" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="1.92s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="742.2" cy="220.0" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="2.00s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    <circle cx="769.7" cy="68.0" r="8" fill="none" stroke="#22D3EE" stroke-width="1.5">
+      <animate attributeName="r" values="5;14;5" dur="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="769.7" cy="68.0" r="4.5" fill="#FFFFFF" stroke="#22D3EE" stroke-width="2">
+      <animate attributeName="r" values="4;5.5;4" dur="2.4s" begin="2.08s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="797.1" cy="243.0" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="2.16s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="824.6" cy="224.6" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="2.24s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g>
+    
+    <circle cx="852.0" cy="243.0" r="3.2" fill="#FFFFFF" stroke="#A855F7" stroke-width="2">
+      <animate attributeName="r" values="2.8;4.2;2.8" dur="2.4s" begin="2.32s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <text x="56.0" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Nov 13</text>
+  <text x="193.2" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Nov 18</text>
+  <text x="330.5" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Nov 23</text>
+  <text x="467.7" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Nov 28</text>
+  <text x="605.0" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Dec 3</text>
+  <text x="742.2" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Dec 8</text>
+  <text x="852.0" y="271" text-anchor="middle" fill="#8B949E" font-family="'Fira Code', Consolas, monospace" font-size="10">Dec 12</text>
+</svg>

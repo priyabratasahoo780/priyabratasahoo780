@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="195" viewBox="0 0 740 195" fill="none">
+  <defs>
+    <linearGradient id="borderGradS" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#22D3EE">
+        <animate attributeName="stop-color" values="#22D3EE;#A855F7;#22D3EE" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="738" height="193" rx="12" fill="#0D1117" stroke="url(#borderGradS)" stroke-width="1.6" />
+  <rect x="2" y="2" width="736" height="191" rx="11" fill="url(#centerGlow)" />
+
+  <!-- Dividers -->
+  <line x1="246" y1="28" x2="246" y2="167" stroke="#21262D" stroke-width="1.5" />
+  <line x1="494" y1="28" x2="494" y2="167" stroke="#21262D" stroke-width="1.5" />
+
+  <!-- Left: Total Contributions -->
+  <g transform="translate(123, 0)">
+    <text x="0" y="84" text-anchor="middle" fill="#60A5FA" font-family="'Segoe UI', sans-serif" font-size="30" font-weight="800">3,155</text>
+    <text x="0" y="114" text-anchor="middle" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Total Contributions</text>
+    <text x="0" y="138" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">Aug 10, 2025 - Present</text>
+  </g>
+
+  <!-- Center: Current Streak -->
+  <g transform="translate(370, 0)">
+    <circle cx="0" cy="76" r="45" fill="none" stroke="#A855F7" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="5 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 76" to="360 0 76" dur="14s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="76" r="38" fill="none" stroke="#21262D" stroke-width="5.5" />
+    <circle cx="0" cy="76" r="38" fill="none" stroke="#A855F7" stroke-width="5.5" stroke-linecap="round"
+      stroke-dasharray="238.8" stroke-dashoffset="0" transform="rotate(-90 0 76)">
+      <animate attributeName="stroke" values="#A855F7;#22D3EE;#A855F7" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <!-- Vector Flame Badge -->
+    <circle cx="0" cy="38" r="11" fill="#0D1117" />
+    <path d="M0 29 C3 33, 6 35.5, 5.5 39.5 C5.2 42.5, 2.8 44.5, 0 44.5 C-2.8 44.5, -5.2 42.5, -5.5 39.5 C-6 36, -3.5 34, -2 32 C-1.8 34, -0.5 34.5, 0 29 Z" fill="#F97316">
+      <animate attributeName="fill" values="#F97316;#A855F7;#22D3EE;#F97316" dur="3s" repeatCount="indefinite" />
+    </path>
+    <path d="M0 35 C1.5 37, 2.8 38.5, 2.5 40.5 C2.3 42, 1.2 43, 0 43 C-1.2 43, -2.3 42, -2.5 40.5 C-2.8 38.5, -1.5 37, 0 35 Z" fill="#FACC15" />
+    <text x="0" y="85" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="800">345</text>
+    <text x="0" y="138" text-anchor="middle" fill="#A855F7" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="700">Current Streak</text>
+    <text x="0" y="160" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">Jan 1 - Dec 11</text>
+  </g>
+
+  <!-- Right: Longest Streak -->
+  <g transform="translate(617, 0)">
+    <text x="0" y="84" text-anchor="middle" fill="#60A5FA" font-family="'Segoe UI', sans-serif" font-size="30" font-weight="800">345</text>
+    <text x="0" y="114" text-anchor="middle" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Longest Streak</text>
+    <text x="0" y="138" text-anchor="middle" fill="#34D399" font-family="'Fira Code', Consolas, monospace" font-size="11.5">Jan 1 - Dec 11</text>
+  </g>
+</svg>
